@@ -18,9 +18,25 @@ La librería está compuesta por cuatro módulos principales:
 
 ## **Prerrequisitos**
 
-**Java:** Versión 21 o superior.\
+**Java:** Versión 25 LTS o superior.\
 **Gradle:** Para la gestión de dependencias.\
 **Azure DevOps:** Para pipelines de CI/CD.
+
+## Publicación y validación local
+
+Con JDK 25 instalado, publica los módulos en el repositorio Maven local (`~/.m2/repository`):
+
+```bash
+./gradlew clean publishToMavenLocal -Pversion=3.0.0
+```
+
+Después, compila el ejemplo reactivo usando esa versión local:
+
+```bash
+./gradlew -p examples/ecs_logs_reactive_test clean build
+```
+
+Esto no publica artefactos en Maven Central ni en el repositorio interno.
 
 ## Uso en Proyectos generados con Scaffold
 
@@ -39,8 +55,8 @@ subprojects {
 	compileJava.dependsOn validateStructure  
 
 	java {  
-	   sourceCompatibility = JavaVersion.VERSION_21 
-	   targetCompatibility = JavaVersion.VERSION_21  
+	   sourceCompatibility = JavaVersion.VERSION_25
+	   targetCompatibility = JavaVersion.VERSION_25
 	}  
 
 	//build.dependsOn 'pitest'  
