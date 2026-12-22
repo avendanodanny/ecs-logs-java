@@ -38,6 +38,16 @@ Después, compila el ejemplo reactivo usando esa versión local:
 
 Esto no publica artefactos en Maven Central ni en el repositorio interno.
 
+Para validar también las pruebas de mutación y los reportes que genera CI:
+
+```bash
+./gradlew clean build jacocoMergedReport --no-daemon --continue -Denv.ci=true
+```
+
+La configuración compartida de los módulos utiliza PIT 1.20.1 (ASM 9.8) y
+JaCoCo 0.8.14 para analizar bytecode de Java 25. La versión del motor PIT
+se configura en `main.gradle`, independientemente de la versión del plugin Gradle.
+
 ## Uso en Proyectos generados con Scaffold
 
 La Librería de Logging ECS está diseñada para integrarse fácilmente en proyectos Java.

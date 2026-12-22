@@ -80,7 +80,7 @@ subprojects {
                 'co.com.bancolombia.ecs.domain.middleware.*',
                 'co.com.bancolombia.ecs.infra.config.*'
         ]
-        pitestVersion = '1.19.5'
+        pitestVersion = '1.20.1'
         verbose = false
         outputFormats = ['XML', 'HTML']
         threads = 8
@@ -102,6 +102,10 @@ subprojects {
 
     test.finalizedBy(project.tasks.jacocoTestReport)
 
+
+    jacoco {
+        toolVersion = rootProject.jacocoVersion
+    }
 
     jacocoTestReport {
         dependsOn = [test, 'pitest']
